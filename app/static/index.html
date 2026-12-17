@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Home Device Simulator</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">&#8962;</span>
+        <div>
+          <h1>Smart Home Simulator</h1>
+          <p>Simulated devices, automation and live events</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="statusPill" class="pill">Connecting&hellip;</span>
+        <button id="toggleSim" class="btn" type="button">Pause</button>
+        <label class="speed">
+          <span>Tick</span>
+          <select id="speedSelect">
+            <option value="0.5">0.5s</option>
+            <option value="1">1s</option>
+            <option value="2" selected>2s</option>
+            <option value="5">5s</option>
+            <option value="10">10s</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main>
+      <section class="toolbar">
+        <div class="scenes-block">
+          <span class="toolbar-label">Scenes</span>
+          <div id="scenes" class="scenes"></div>
+        </div>
+        <div class="filters">
+          <input id="search" type="search" placeholder="Search devices&hellip;" aria-label="Search devices" />
+          <select id="roomFilter" aria-label="Filter by room"><option value="">All rooms</option></select>
+          <select id="typeFilter" aria-label="Filter by type"><option value="">All types</option></select>
+        </div>
+      </section>
+
+      <div class="layout">
+        <section class="devices-panel">
+          <div class="section-head">
+            <h2>Devices</h2>
+            <span id="deviceCount" class="muted"></span>
+          </div>
+          <div id="deviceGrid" class="grid"></div>
+        </section>
+
+        <aside class="events-panel">
+          <div class="section-head">
+            <h2>Activity</h2>
+            <span class="live"><i></i> LIVE</span>
+          </div>
+          <div id="eventList" class="events"></div>
+        </aside>
+      </div>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
